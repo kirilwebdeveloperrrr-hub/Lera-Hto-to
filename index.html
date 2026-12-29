@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Friends — Мои впечатления</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ice: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              900: '#082f49',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle animations and glassmorphism helpers */
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .glass-light {
+      background: rgba(30, 41, 59, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55);
+      }
+      70% {
+        transform: scale(1.06);
+        box-shadow: 0 0 0 12px rgba(34, 211, 238, 0);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+      }
+    }
+
+    .thanks-pulse {
+      animation: pulse-ring 0.55s ease-out;
+    }
+
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-slow {
+      animation: float-slow 5s ease-in-out infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .snow-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: rgba(224, 242, 254, 0.65);
+      pointer-events: none;
+      animation: snowfall linear infinite;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translateY(-10px) translateX(0);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(420px) translateX(28px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-cyan-400/30 selection:text-cyan-200">
+  <!-- Ambient background gradients -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-cyan-500/15 blur-[120px]"></div>
+    <div class="absolute top-1/3 right-1/6 h-96 w-96 rounded-full bg-indigo-500/15 blur-[130px]"></div>
+    <div class="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-sky-400/10 blur-[110px]"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/70 bg-slate-950/75 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 font-bold tracking-tight text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-slate-950 shadow-lg shadow-cyan-500/20">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 20l7-12 4 6 3-4 4 10H3z" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>IT Friends</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+        <a href="#bento" class="hover:text-cyan-300 transition">Впечатления</a>
+        <a href="#mountain" class="hover:text-cyan-300 transition">Гора</a>
+        <a href="#thanks" class="hover:text-cyan-300 transition">Вожатые</a>
+        <a href="#notes" class="hover:text-cyan-300 transition">Заметки</a>
+      </nav>
+      <a href="#thanks" class="rounded-xl bg-cyan-400/15 px-3.5 py-2 text-xs font-semibold text-cyan-200 ring-1 ring-cyan-400/40 hover:bg-cyan-400/25 transition">
+        Сказать спасибо
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden rounded-3xl glass p-6 sm:p-10 lg:p-12 shadow-2xl shadow-cyan-950/30">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-cyan-200">
+            <span class="h-2 w-2 rounded-full bg-cyan-300 animate-pulse"></span>
+            IT Friends • Мои впечатления
+          </div>
+
+          <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
+            Было реально <span class="bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-400 bg-clip-text text-transparent">прикольно</span> — зима, код и драйв
+          </h1>
+
+          <p class="max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
+            Короткий и честный итог смены: крутая гора, вкусная еда, идеальная длительность и уютный формат —
+            <strong class="text-white font-semibold">средняя и старшая группа</strong> (без «отрядов»).
+          </p>
+
+          <!-- Key Stats Chips -->
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <span class="rounded-xl bg-slate-900/80 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-100 ring-1 ring-slate-700/80">
+              Формат: <span class="text-cyan-300 font-semibold">Средняя и старшая группа</span>
+            </span>
+            <span class="rounded-xl bg-slate-900/80 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-100 ring-1 ring-slate-700/80">
+              Длительность: <span class="text-indigo-300 font-semibold">Средняя</span>
+            </span>
+            <span class="rounded-xl bg-slate-900/80 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-100 ring-1 ring-slate-700/80">
+              Гора: <span class="text-emerald-300 font-semibold">Топ</span>
+            </span>
+            <span class="rounded-xl bg-slate-900/80 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-100 ring-1 ring-slate-700/80">
+              Еда: <span class="text-amber-300 font-semibold">Вкусная</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Visual Accent -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl border border-cyan-400/20 bg-gradient-to-b from-slate-900/90 to-slate-950/95 p-5 float-slow">
+            <svg viewBox="0 0 400 240" class="w-full h-auto rounded-xl" role="img" aria-label="Снежные горы и неоновый акцент">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0f172a" />
+                  <stop offset="100%" stop-color="#082f49" />
+                </linearGradient>
+                <linearGradient id="peakGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#818cf8" stop-opacity="0.45" />
+                </linearGradient>
+              </defs>
+              <rect width="400" height="240" rx="16" fill="url(#skyGrad)" />
+              <circle cx="315" cy="58" r="24" fill="#e0f2fe" fill-opacity="0.18" />
+              <circle cx="315" cy="58" r="12" fill="#bae6fd" fill-opacity="0.85" />
+              <!-- Back mountain -->
+              <polygon points="0,240 120,90 250,240" fill="#1e293b" />
+              <!-- Main snow mountain -->
+              <polygon points="90,240 235,58 395,240" fill="url(#peakGrad)" />
+              <polygon points="235,58 202,102 224,112 242,96 265,118 282,110" fill="#f0f9ff" />
+              <!-- Slope line -->
+              <path d="M125 220 Q220 150 325 112" stroke="#67e8f9" stroke-width="3" fill="none" stroke-dasharray="6 6" />
+              <!-- Foreground snow -->
+              <path d="M0 205 Q130 185 250 212 T400 198 L400 240 L0 240 Z" fill="#0b1324" />
+            </svg>
+            <div class="mt-4 flex items-center justify-between text-xs text-slate-300">
+              <span class="font-medium text-cyan-200">Вайб: прикольно &amp; живо</span>
+              <span class="rounded-md bg-cyan-500/15 px-2 py-1 text-cyan-300">10/10 по настроению</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Section -->
+    <section id="bento" class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3 reveal">
+      <!-- 1. Vibe Card -->
+      <article class="glass rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="rounded-xl bg-cyan-400/15 px-3 py-1 text-xs font-semibold text-cyan-300">Общее впечатление</span>
+            <span class="text-2xl" aria-hidden="true">⚡</span>
+          </div>
+          <h2 class="mt-4 text-2xl font-bold text-white">Прикольно</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Без лишнего пафоса и скуки: нормальная компания, живые активности, смех после спусков и ощущение, что время прошло с пользой.
+          </p>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-2 text-xs text-cyan-200">
+          <span class="rounded-lg bg-slate-900/75 px-2.5 py-1 ring-1 ring-slate-700/70">#вайб</span>
+          <span class="rounded-lg bg-slate-900/75 px-2.5 py-1 ring-1 ring-slate-700/70">#ITFriends</span>
+        </div>
+      </article>
+
+      <!-- 2. Group Format Card (Explicitly NOT отряды) -->
+      <article class="glass rounded-3xl p-6 flex flex-col justify-between border-indigo-400/25">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="rounded-xl bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-300">Формат</span>
+            <span class="text-2xl" aria-hidden="true">👥</span>
+          </div>
+          <h2 class="mt-4 text-2xl font-bold text-white">Средняя и старшая группа</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Комфортный состав по возрасту: общаться легко, шутки понятные, никто не выпадает из темпа.
+          </p>
+          <div class="mt-4 rounded-2xl border border-indigo-400/30 bg-indigo-500/10 px-3.5 py-2.5 text-xs font-semibold text-indigo-200">
+            Формат: средняя и старшая группа — без «отрядов»
+          </div>
+        </div>
+        <div class="mt-5 text-xs text-slate-400">
+          Именно группы, а не классические «отряды».
+        </div>
+      </article>
+
+      <!-- 3. Duration Card -->
+      <article class="glass rounded-3xl p-6 flex flex-col justify-between md:col-span-2 lg:col-span-1">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="rounded-xl bg-sky-400/15 px-3 py-1 text-xs font-semibold text-sky-300">Длительность</span>
+            <span class="text-2xl" aria-hidden="true">⏳</span>
+          </div>
+          <h2 class="mt-4 text-2xl font-bold text-white">Золотая середина</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Не долго в лагере и не немного — <strong class="text-white">что-то среднее</strong>. Успеваешь и накататься, и пообщаться, и не заскучать.
+          </p>
+          <!-- Visual scale -->
+          <div class="mt-5">
+            <div class="flex justify-between text-[11px] text-slate-400 mb-1.5">
+              <span>Мало</span>
+              <span class="text-cyan-300 font-semibold">В самый раз</span>
+              <span>Слишком долго</span>
+            </div>
+            <div class="h-2.5 w-full rounded-full bg-slate-800 overflow-hidden p-0.5">
+              <div class="h-full w-1/2 mx-auto rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 text-xs text-slate-400">
+          Идеальный тайминг смены.
+        </div>
+      </article>
+    </section>
+
+    <!-- Mountain & Food Split Section -->
+    <section id="mountain" class="mt-6 grid gap-5 lg:grid-cols-12 reveal">
+      <!-- Dedicated Mountain Card -->
+      <article class="lg:col-span-7 relative overflow-hidden rounded-3xl glass-light p-6 sm:p-8">
+        <div id="snowContainer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+        <div class="relative z-10 flex flex-col justify-between h-full gap-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-cyan-400/15 px-3 py-1 text-xs font-semibold text-cyan-200 ring-1 ring-cyan-400/30">
+                Гора • Главный хайлайт
+              </span>
+              <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-white">
+                Гора, на которой мы катались — огонь
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-slate-200/90 max-w-xl">
+                Больше всего запомнились спуски: скорость, свежий воздух и ощущение, что хочется сделать ещё один заезд.
+              </p>
+            </div>
+
+            <!-- Interactive Snow/Ride Mood Toggle -->
+            <button
+              id="rideMoodBtn"
+              type="button"
+              aria-pressed="false"
+              class="rounded-2xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 hover:bg-cyan-300 active:scale-95 transition cursor-pointer"
+            >
+              Режим: Снег и драйв
+            </button>
+          </div>
+
+          <!-- Detailed Mountain SVG -->
+          <div class="rounded-2xl bg-slate-950/70 p-3 ring-1 ring-cyan-300/20">
+            <svg viewBox="0 0 640 210" class="w-full h-auto rounded-xl" role="img" aria-label="Иллюстрация горы для катания">
+              <defs>
+                <linearGradient id="mtnMain" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#7dd3fc" />
+                  <stop offset="55%" stop-color="#0284c7" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+              </defs>
+              <rect width="640" height="210" rx="14" fill="#061021" />
+              <polygon points="30,210 210,55 390,210" fill="#1e293b" />
+              <polygon points="170,210 385,26 610,210" fill="url(#mtnMain)" />
+              <polygon points="385,26 348,72 374,80 392,64 416,86 436,74" fill="#f8fafc" />
+              <!-- Ride trajectory -->
+              <path id="ridePath" d="M405 88 C 350 120, 440 140, 290 192" fill="none" stroke="#fef08a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 7" />
+              <circle cx="290" cy="192" r="6" fill="#22d3ee" />
+              <path d="M0 185 Q160 165 320 192 T640 176 L640 210 L0 210 Z" fill="#070d1a" />
+            </svg>
+            <p id="rideCaption" class="mt-2.5 px-2 text-xs sm:text-sm text-cyan-200 font-medium">
+              Трасса бодрая — нажми кнопку выше, чтобы переключить настроение каталки.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Dedicated Food Card -->
+      <article class="lg:col-span-5 glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="rounded-xl bg-amber-400/15 px-3 py-1 text-xs font-semibold text-amber-300">Кухня</span>
+            <span class="text-3xl" aria-hidden="true">🍲</span>
+          </div>
+          <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold text-white">Еда вкусная</h2>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+            После горы всегда хочется нормально поесть — и с этим в лагере всё было супер. Порции честные, всё горячее и реально вкусное.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            <span class="rounded-xl bg-amber-400/15 px-3.5 py-2 text-sm font-semibold text-amber-200 ring-1 ring-amber-400/30">
+              сытно
+            </span>
+            <span class="rounded-xl bg-rose-400/15 px-3.5 py-2 text-sm font-semibold text-rose-200 ring-1 ring-rose-400/30">
+              горячо
+            </span>
+            <span class="rounded-xl bg-emerald-400/15 px-3.5 py-2 text-sm font-semibold text-emerald-200 ring-1 ring-emerald-400/30">
+              вкусно
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-2xl bg-slate-900/80 p-4 ring-1 ring-slate-800 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-slate-400">Оценка обедов и ужинов</div>
+            <div class="text-lg font-bold text-white">Стабильный зачёт</div>
+          </div>
+          <div class="text-amber-300 text-lg tracking-wider" aria-label="5 из 5">★★★★★</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Interactive Gratitude Section -->
+    <section id="thanks" class="mt-12 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-300 ring-1 ring-indigo-400/30">
+            Команда смены
+          </span>
+          <h2 class="mt-2.5 text-3xl font-extrabold text-white">Благодарности вожатым</h2>
+          <p class="mt-1.5 text-sm sm:text-base text-slate-300">
+            Большое спасибо за атмосферу, терпение и крутые дни. Нажми «Спасибо!», чтобы отправить реакцию.
+          </p>
+        </div>
+        <div class="rounded-2xl glass px-4 py-2.5 text-sm text-slate-200">
+          Всего «Спасибо!»: <span id="totalThanks" class="font-extrabold text-cyan-300">0</span>
+        </div>
+      </div>
+
+      <div id="counselorsGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Populated by JS for clean state & persistence -->
+      </div>
+    </section>
+
+    <!-- Mini Guestbook / Notes Section -->
+    <section id="notes" class="mt-12 glass rounded-3xl p-6 sm:p-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Добавить заметку</h2>
+          <p class="text-sm text-slate-300 mt-1">
+            Мини-дневник воспоминаний — сохраняется локально в твоём браузере.
+          </p>
+        </div>
+      </div>
+
+      <form id="noteForm" class="flex flex-col sm:flex-row gap-3">
+        <input
+          id="noteInput"
+          type="text"
+          maxlength="160"
+          placeholder="Например: последний спуск с горы был лучшим..."
+          class="flex-1 rounded-2xl border border-slate-700 bg-slate-900/85 px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25"
+        />
+        <button
+          type="submit"
+          class="rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-400 px-6 py-3 text-sm font-bold text-slate-950 hover:brightness-105 active:scale-95 transition cursor-pointer"
+        >
+          Сохранить
+        </button>
+      </form>
+      <p id="noteFeedback" class="mt-2 text-xs text-cyan-300 min-h-[1rem]"></p>
+
+      <ul id="notesList" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-8 text-center text-xs sm:text-sm text-slate-400">
+    <div class="mx-auto max-w-6xl px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>IT Friends • Личная страница впечатлений</span>
+      <span>Средняя и старшая группа • Без «отрядов»</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const COUNSELORS = [
+        {
+          id: 'yulia',
+          name: 'Юля',
+          role: 'Вожатая',
+          note: 'Спасибо за юмор, командный дух и бодрые активности после катания.',
+          accent: 'from-cyan-400 to-sky-500',
+          initial: 4
+        },
+        {
+          id: 'sasha',
+          name: 'Саша',
+          role: 'Вожатый',
+          note: 'Спасибо за поддержку, классное настроение и то, что всегда всё было под контролем.',
+          accent: 'from-indigo-400 to-cyan-400',
+          initial: 3
+        },
+        {
+          id: 'kirill',
+          name: 'Кирилл',
+          role: 'Вожатый',
+          note: 'Спосибо за уроки, помощь, гринча, и за хорошое настроение',
+          accent: 'from-sky-400 to-indigo-500',
+          initial: 3
+        },
+        {
+          id: 'angelina',
+          name: 'Ангелина',
+          role: 'Вожатая',
+          note: 'Спосибо за вашу роботу, за то что ви вожата старшей группи',
+          accent: 'from-teal-300 to-cyan-500',
+          initial: 5
+        }
+      ];
+
+      const STORAGE_KEY_THANKS = 'it_friends_thanks_v1';
+      const STORAGE_KEY_NOTES = 'it_friends_notes_v1';
+
+      // Safe localStorage helpers
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // Ignore storage quota / private mode errors
+        }
+      }
+
+      // Render Counselors Gratitude Cards
+      const grid = document.getElementById('counselorsGrid');
+      const totalThanksEl = document.getElementById('totalThanks');
+      const savedCounts = readJSON(STORAGE_KEY_THANKS, {});
+
+      const counts = {};
+      COUNSELORS.forEach((c) => {
+        counts[c.id] = typeof savedCounts[c.id] === 'number' ? savedCounts[c.id] : c.initial;
+      });
+
+      function updateTotalThanks() {
+        const sum = Object.values(counts).reduce((acc, v) => acc + v, 0);
+        totalThanksEl.textContent = String(sum);
+      }
+
+      function renderCounselors() {
+        grid.innerHTML = '';
+        COUNSELORS.forEach((c) => {
+          const card = document.createElement('article');
+          card.className = 'glass rounded-3xl p-5 flex flex-col justify-between transition hover:border-cyan-400/40';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${c.accent} text-base font-extrabold text-slate-950 shadow-md">
+                  ${c.name.slice(0, 1)}
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-white leading-tight">${c.name}</h3>
+                  <p class="text-xs text-slate-400">${c.role}</p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300">${c.note}</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                data-id="${c.id}"
+                class="thanks-btn flex-1 rounded-xl bg-cyan-400/15 px-3.5 py-2.5 text-sm font-bold text-cyan-200 ring-1 ring-cyan-400/35 hover:bg-cyan-400/25 active:scale-95 transition cursor-pointer"
+              >
+                Спасибо!
+              </button>
+              <span
+                id="count-${c.id}"
+                class="min-w-[3rem] rounded-xl bg-slate-900/90 px-2.5 py-2.5 text-center text-sm font-extrabold text-white ring-1 ring-slate-700/80"
+              >${counts[c.id]}</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('.thanks-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            counts[id] = (counts[id] || 0) + 1;
+            writeJSON(STORAGE_KEY_THANKS, counts);
+
+            const countBadge = document.getElementById(`count-${id}`);
+            if (countBadge) {
+              countBadge.textContent = String(counts[id]);
+              countBadge.classList.remove('thanks-pulse');
+              void countBadge.offsetWidth;
+              countBadge.classList.add('thanks-pulse');
+            }
+            btn.classList.remove('thanks-pulse');
+            void btn.offsetWidth;
+            btn.classList.add('thanks-pulse');
+            updateTotalThanks();
+          });
+        });
+
+        updateTotalThanks();
+      }
+
+      // Mountain Ride Mood Toggle & Snowflakes
+      const rideBtn = document.getElementById('rideMoodBtn');
+      const rideCaption = document.getElementById('rideCaption');
+      const ridePath = document.getElementById('ridePath');
+      const snowContainer = document.getElementById('snowContainer');
+      let turboRide = false;
+
+      function createSnowflakes(count) {
+        snowContainer.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'snow-dot';
+          const size = 2 + Math.random() * 4;
+          dot.style.width = `${size}px`;
+          dot.style.height = `${size}px`;
+          dot.style.left = `${Math.random() * 100}%`;
+          dot.style.top = `${-Math.random() * 80}px`;
+          dot.style.animationDuration = `${3.5 + Math.random() * 4.5}s`;
+          dot.style.animationDelay = `${Math.random() * 3}s`;
+          snowContainer.appendChild(dot);
+        }
+      }
+
+      rideBtn.addEventListener('click', () => {
+        turboRide = !turboRide;
+        rideBtn.setAttribute('aria-pressed', String(turboRide));
+        if (turboRide) {
+          rideBtn.textContent = 'Режим: Максимальный спуск';
+          rideBtn.className = 'rounded-2xl bg-indigo-400 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-indigo-500/30 hover:bg-indigo-300 active:scale-95 transition cursor-pointer';
+          rideCaption.textContent = 'Полный газ! Гора зашла на максимум — ещё бы пару спусков.';
+          ridePath.setAttribute('stroke', '#22d3ee');
+          createSnowflakes(34);
+        } else {
+          rideBtn.textContent = 'Режим: Снег и драйв';
+          rideBtn.className = 'rounded-2xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 hover:bg-cyan-300 active:scale-95 transition cursor-pointer';
+          rideCaption.textContent = 'Трасса бодрая — нажми кнопку выше, чтобы переключить настроение каталки.';
+          ridePath.setAttribute('stroke', '#fef08a');
+          createSnowflakes(16);
+        }
+      });
+
+      // LocalStorage Mini Guestbook
+      const noteForm = document.getElementById('noteForm');
+      const noteInput = document.getElementById('noteInput');
+      const notesList = document.getElementById('notesList');
+      const noteFeedback = document.getElementById('noteFeedback');
+
+      let notes = readJSON(STORAGE_KEY_NOTES, [
+        'Гора была реально классной, особенно утренний снег.',
+        'Средняя и старшая группа — комфортный формат без лишней суеты.'
+      ]);
+
+      function renderNotes() {
+        notesList.innerHTML = '';
+        notes.forEach((text, idx) => {
+          const li = document.createElement('li');
+          li.className = 'rounded-2xl bg-slate-900/75 p-4 ring-1 ring-slate-800 flex items-start justify-between gap-3';
+          const p = document.createElement('p');
+          p.className = 'text-sm text-slate-200 leading-relaxed break-words';
+          p.textContent = text;
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'text-xs text-slate-500 hover:text-rose-300 transition shrink-0 cursor-pointer';
+          del.setAttribute('aria-label', 'Удалить заметку');
+          del.textContent = '✕';
+          del.addEventListener('click', () => {
+            notes.splice(idx, 1);
+            writeJSON(STORAGE_KEY_NOTES, notes);
+            renderNotes();
+          });
+
+          li.appendChild(p);
+          li.appendChild(del);
+          notesList.appendChild(li);
+        });
+      }
+
+      noteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const value = noteInput.value.trim();
+        if (!value) {
+          noteFeedback.textContent = 'Напиши пару слов перед сохранением.';
+          return;
+        }
+        notes.unshift(value);
+        notes = notes.slice(0, 12);
+        writeJSON(STORAGE_KEY_NOTES, notes);
+        noteInput.value = '';
+        noteFeedback.textContent = 'Заметка сохранена локально.';
+        renderNotes();
+      });
+
+      // Scroll reveal observer
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // Init
+      renderCounselors();
+      createSnowflakes(16);
+      renderNotes();
+    })();
+  </script>
+</body>
+</html>
